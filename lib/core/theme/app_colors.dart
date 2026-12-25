@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppColors {
   AppColors._();
@@ -41,10 +41,7 @@ class AppColors {
   static const LinearGradient navyGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [
-      Color(0xFF0A2540),
-      Color(0xFF164A82),
-    ],
+    colors: [Color(0xFF0A2540), Color(0xFF164A82)],
   );
 }
 

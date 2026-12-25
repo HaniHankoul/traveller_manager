@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// Smooth staggered slide-and-fade entrance animation for cards and sections.
 class AnimatedEntrance extends StatefulWidget {
   final Widget child;
   final int index;
@@ -49,10 +48,7 @@ class _AnimatedEntranceState extends State<AnimatedEntrance>
   Widget build(BuildContext context) {
     return FadeTransition(
       opacity: _opacity,
-      child: SlideTransition(
-        position: _offset,
-        child: widget.child,
-      ),
+      child: SlideTransition(position: _offset, child: widget.child),
     );
   }
 }
