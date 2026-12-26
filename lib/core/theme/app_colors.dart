@@ -1,38 +1,45 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class AppColors {
   AppColors._();
 
   // Primary Dark Blue & Crisp White Palette
-  static const Color deepNavy = Color(0xFF0A2540);
-  static const Color royalBlue = Color(0xFF123E6D);
-  static const Color cobalt = Color(0xFF1D5FA7);
-  static const Color skyAccent = Color(0xFF3B9EFF);
-  static const Color iceBlue = Color(0xFFD6ECFF);
-  static const Color mistBlue = Color(0xFFEBF6FF);
-  static const Color softWhite = Color(0xFFF7FBFF);
+  static const Color deepNavy = Color(0xFF0B2749);
+  static const Color royalBlue = Color(0xFF0B397C);
+  static const Color cobalt = Color(0xFF0B59CB);
+  static const Color skyAccent = Color(0xFF1C6DDC);
+  static const Color iceBlue = Color(0xFFD7ECFF);
+  static const Color mistBlue = Color(0xFFE3EFFE);
+  static const Color softWhite = Color(0xFFF6FBFF);
   static const Color pureWhite = Color(0xFFFFFFFF);
 
-  // Text Colors
-  static const Color textPrimary = Color(0xFF0A2540);
-  static const Color textSecondary = Color(0xFF476382);
-  static const Color textMuted = Color(0xFF7B93AD);
+  // Text Colors (AeroLink iPhone tokens)
+  static const Color textPrimary = Color(0xFF0B2749);
+  static const Color textSecondary = Color(0xFF466180);
+  static const Color textMuted = Color(0xFF6B84A0);
 
   // Semantic Status Colors
-  static const Color success = Color(0xFF0E9F6E);
-  static const Color warning = Color(0xFFD97706);
-  static const Color danger = Color(0xFFDC2626);
-  static const Color info = Color(0xFF2563EB);
+  static const Color success = Color(0xFF086743);
+  static const Color successBg = Color(0xFFDBF6E9);
+  static const Color warning = Color(0xFF88460C);
+  static const Color warningBg = Color(0xFFFFEED4);
+  static const Color danger = Color(0xFFAD2E42);
+  static const Color dangerBg = Color(0xFFFFE4E6);
+  static const Color info = Color(0xFF094FA9);
+  static const Color infoBg = Color(0xFFDCECFF);
 
-  // Background Gradient
+  // Hairline divider
+  static const Color hairline = Color(0x1E3068A3);
+
+  // Background Gradient (AeroLink Sky)
   static const LinearGradient skyGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [
-      Color(0xFFE4F2FF),
-      Color(0xFFF3F9FF),
-      Color(0xFFD3E9FF),
-      Color(0xFFEAF5FF),
+      Color(0xFFD7ECFF),
+      Color(0xFFF6FBFF),
+      Color(0xFFE3EFFE),
+      Color(0xFFC9E1FF),
     ],
     stops: [0.0, 0.35, 0.72, 1.0],
   );
@@ -41,7 +48,14 @@ class AppColors {
   static const LinearGradient navyGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF0A2540), Color(0xFF164A82)],
+    colors: [Color(0xFF1C6DDC), Color(0xFF0646A1)],
+  );
+
+  // Primary Action Button Gradient
+  static const LinearGradient primaryButtonGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF1C6DDC), Color(0xFF0646A1)],
   );
 }
 

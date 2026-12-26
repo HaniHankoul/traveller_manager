@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
@@ -8,11 +8,13 @@ class GlassNavItem {
   final IconData icon;
   final IconData activeIcon;
   final String label;
+  final bool hasBadge;
 
   const GlassNavItem({
     required this.icon,
     required this.activeIcon,
     required this.label,
+    this.hasBadge = false,
   });
 }
 
@@ -46,9 +48,9 @@ class GlassBottomNav extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.pureWhite.op(0.80), AppColors.mistBlue.op(0.72)],
+            colors: [AppColors.pureWhite.op(0.84), AppColors.mistBlue.op(0.76)],
           ),
-          border: Border.all(color: AppColors.pureWhite.op(0.92), width: 1.4),
+          border: Border.all(color: AppColors.pureWhite.op(0.95), width: 1.4),
           boxShadow: [
             BoxShadow(
               color: AppColors.deepNavy.op(0.14),
@@ -72,7 +74,7 @@ class GlassBottomNav extends StatelessWidget {
                       onTap: () => onTap(index),
                       behavior: HitTestBehavior.opaque,
                       child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 280),
+                        duration: const Duration(milliseconds: 260),
                         curve: Curves.easeOutCubic,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(28),
@@ -80,7 +82,7 @@ class GlassBottomNav extends StatelessWidget {
                           boxShadow: isSelected
                               ? [
                                   BoxShadow(
-                                    color: AppColors.deepNavy.op(0.28),
+                                    color: AppColors.deepNavy.op(0.24),
                                     blurRadius: 12,
                                     offset: const Offset(0, 4),
                                   ),
@@ -90,16 +92,42 @@ class GlassBottomNav extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            AnimatedScale(
-                              duration: const Duration(milliseconds: 240),
-                              scale: isSelected ? 1.08 : 1.0,
-                              child: Icon(
-                                isSelected ? item.activeIcon : item.icon,
-                                size: 21,
-                                color: isSelected
-                                    ? AppColors.pureWhite
-                                    : AppColors.textSecondary,
-                              ),
+                            Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                AnimatedScale(
+                                  duration: const Duration(milliseconds: 220),
+                                  scale: isSelected ? 1.06 : 1.0,
+                                  child: Icon(
+                                    isSelected ? item.activeIcon : item.icon,
+                                    size: 21,
+                                    color: isSelected
+                                        ? AppColors.pureWhite
+                                        : AppColors.textSecondary,
+                                  ),
+                                ),
+                                if (item.hasBadge)
+                                  Positioned(
+                                    right: -3,
+                                    top: -2,
+                                    child: Container(
+                                      width: 8,
+                                      height: 8,
+                                      decoration: BoxDecoration(
+                                        color: isSelected
+                                            ? AppColors.pureWhite
+                                            : AppColors.danger,
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: isSelected
+                                              ? AppColors.cobalt
+                                              : AppColors.pureWhite,
+                                          width: 1.2,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                             const SizedBox(height: 2),
                             Text(
