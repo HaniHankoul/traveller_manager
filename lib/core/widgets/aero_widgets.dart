@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 import 'flight_routes_background.dart';
@@ -435,9 +435,7 @@ class _AeroGlassTextFieldState extends State<AeroGlassTextField> {
             borderRadius: BorderRadius.circular(18),
             color: AppColors.pureWhite.op(0.78),
             border: Border.all(
-              color: hasError
-                  ? AppColors.danger
-                  : AppColors.pureWhite.op(0.95),
+              color: hasError ? AppColors.danger : AppColors.pureWhite.op(0.95),
               width: 1.25,
             ),
           ),
@@ -712,10 +710,7 @@ class AeroListRow extends StatelessWidget {
                 ],
               ),
             ),
-            if (trailing != null) ...[
-              const SizedBox(width: 8),
-              trailing!,
-            ],
+            if (trailing != null) ...[const SizedBox(width: 8), trailing!],
             if (showChevron || onTap != null && trailing == null) ...[
               const SizedBox(width: 4),
               const Icon(
@@ -767,10 +762,7 @@ class AeroKeyValueRow extends StatelessWidget {
               color: AppColors.textPrimary,
             ),
           ),
-          if (trailing != null) ...[
-            const SizedBox(width: 6),
-            trailing!,
-          ],
+          if (trailing != null) ...[const SizedBox(width: 6), trailing!],
         ],
       ),
     );
@@ -831,15 +823,9 @@ class AeroServiceHeader extends StatelessWidget {
         Text(
           subtitle,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 14,
-            color: AppColors.textSecondary,
-          ),
+          style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
         ),
-        if (badge != null) ...[
-          const SizedBox(height: 10),
-          badge!,
-        ],
+        if (badge != null) ...[const SizedBox(height: 10), badge!],
         const SizedBox(height: 16),
       ],
     );
@@ -851,11 +837,7 @@ class AeroDelayRing extends StatelessWidget {
   final int percentage;
   final double size;
 
-  const AeroDelayRing({
-    super.key,
-    required this.percentage,
-    this.size = 96,
-  });
+  const AeroDelayRing({super.key, required this.percentage, this.size = 96});
 
   @override
   Widget build(BuildContext context) {
@@ -863,7 +845,9 @@ class AeroDelayRing extends StatelessWidget {
       width: size,
       height: size,
       child: CustomPaint(
-        painter: _DelayRingPainter(progress: (percentage / 100).clamp(0.0, 1.0)),
+        painter: _DelayRingPainter(
+          progress: (percentage / 100).clamp(0.0, 1.0),
+        ),
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,

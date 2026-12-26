@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:traveller_manager/core/di/injection_container.dart';
 import 'package:traveller_manager/core/theme/app_theme.dart';
 import 'package:traveller_manager/features/auth/presentation/bloc/auth_bloc.dart';
@@ -17,7 +17,8 @@ class AeroStayOpsApp extends StatelessWidget {
       providers: [
         BlocProvider(
           create: (_) =>
-              InjectionContainer.createAuthBloc()..add(const AuthCheckSessionRequested()),
+              InjectionContainer.createAuthBloc()
+                ..add(const AuthCheckSessionRequested()),
         ),
         BlocProvider(create: (_) => InjectionContainer.createTripsBloc()),
         BlocProvider(create: (_) => InjectionContainer.createServicesBloc()),

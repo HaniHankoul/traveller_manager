@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:traveller_manager/core/theme/app_colors.dart';
 import 'package:traveller_manager/core/widgets/aero_widgets.dart';
@@ -140,11 +140,11 @@ class _SignInPageState extends State<SignInPage> {
   void _submit() {
     setState(() => _error = null);
     context.read<AuthBloc>().add(
-          AuthSignInRequested(
-            email: _emailCtrl.text.trim(),
-            password: _passwordCtrl.text,
-          ),
-        );
+      AuthSignInRequested(
+        email: _emailCtrl.text.trim(),
+        password: _passwordCtrl.text,
+      ),
+    );
   }
 
   @override
@@ -177,7 +177,10 @@ class _SignInPageState extends State<SignInPage> {
                 const SizedBox(height: 6),
                 const Text(
                   'Sign in to follow your flights, hotel stays, and airport transfers.',
-                  style: TextStyle(fontSize: 14.5, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 14.5,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: 22),
                 LiquidGlassContainer(
@@ -261,7 +264,10 @@ class _SignUpPageState extends State<SignUpPage> {
 
   void _continue() {
     if (_nameCtrl.text.trim().length < 2) {
-      setState(() => _error = 'Enter your full name as shown on your travel documents.');
+      setState(
+        () =>
+            _error = 'Enter your full name as shown on your travel documents.',
+      );
       return;
     }
     if (!_emailCtrl.text.contains('@')) {
@@ -284,12 +290,12 @@ class _SignUpPageState extends State<SignUpPage> {
           isPasswordReset: false,
           onVerified: () {
             context.read<AuthBloc>().add(
-                  AuthSignUpRequested(
-                    fullName: _nameCtrl.text.trim(),
-                    email: _emailCtrl.text.trim(),
-                    password: _passCtrl.text,
-                  ),
-                );
+              AuthSignUpRequested(
+                fullName: _nameCtrl.text.trim(),
+                email: _emailCtrl.text.trim(),
+                password: _passCtrl.text,
+              ),
+            );
             Navigator.of(context).popUntil((route) => route.isFirst);
           },
         ),
@@ -392,7 +398,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
             const AeroServiceHeader(
               icon: Icons.vpn_key_rounded,
               title: 'Reset your password',
-              subtitle: 'We’ll send a 6-digit verification code to your login email.',
+              subtitle:
+                  'We’ll send a 6-digit verification code to your login email.',
             ),
             LiquidGlassContainer(
               borderRadius: 28,
@@ -577,7 +584,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
               const SizedBox(height: 6),
               const Text(
                 'Choose a password with at least 8 characters.',
-                style: TextStyle(fontSize: 14.5, color: AppColors.textSecondary),
+                style: TextStyle(
+                  fontSize: 14.5,
+                  color: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 20),
               LiquidGlassContainer(
@@ -602,7 +612,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                       label: 'Save new password',
                       onPressed: () {
                         if (_newPassCtrl.text.length < 8) {
-                          setState(() => _error = 'Password must be at least 8 characters.');
+                          setState(
+                            () => _error =
+                                'Password must be at least 8 characters.',
+                          );
                           return;
                         }
                         if (_newPassCtrl.text != _confirmCtrl.text) {
@@ -610,11 +623,11 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                           return;
                         }
                         context.read<AuthBloc>().add(
-                              AuthResetPasswordRequested(
-                                email: widget.email,
-                                newPassword: _newPassCtrl.text,
-                              ),
-                            );
+                          AuthResetPasswordRequested(
+                            email: widget.email,
+                            newPassword: _newPassCtrl.text,
+                          ),
+                        );
                       },
                     ),
                   ],

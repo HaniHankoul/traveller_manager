@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:traveller_manager/core/theme/app_colors.dart';
 import 'package:traveller_manager/core/widgets/aero_widgets.dart';
@@ -12,11 +12,7 @@ class HotelDetailPage extends StatelessWidget {
   final HotelBookingEntity hotel;
   final String tripId;
 
-  const HotelDetailPage({
-    super.key,
-    required this.hotel,
-    required this.tripId,
-  });
+  const HotelDetailPage({super.key, required this.hotel, required this.tripId});
 
   @override
   Widget build(BuildContext context) {
@@ -42,11 +38,17 @@ class HotelDetailPage extends StatelessWidget {
                   const Divider(height: 1),
                   AeroKeyValueRow(label: 'Check-out', value: hotel.checkOut),
                   const Divider(height: 1),
-                  AeroKeyValueRow(label: 'Stay length', value: '${hotel.nights} nights'),
+                  AeroKeyValueRow(
+                    label: 'Stay length',
+                    value: '${hotel.nights} nights',
+                  ),
                   const Divider(height: 1),
                   AeroKeyValueRow(label: 'Role', value: hotel.guestRole),
                   const Divider(height: 1),
-                  AeroKeyValueRow(label: 'Reservation', value: hotel.reservationRef),
+                  AeroKeyValueRow(
+                    label: 'Reservation',
+                    value: hotel.reservationRef,
+                  ),
                   const Divider(height: 1),
                   AeroKeyValueRow(label: 'Address', value: hotel.address),
                   if (hotel.isShared) ...[
@@ -63,21 +65,27 @@ class HotelDetailPage extends StatelessWidget {
               const AeroSectionHeader(title: 'Arrival adjustment'),
               LiquidGlassContainer(
                 borderRadius: 26,
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 6,
+                ),
                 child: AeroListRow(
                   icon: Icons.schedule_rounded,
                   iconBg: AppColors.successBg,
                   iconColor: AppColors.success,
                   title: 'Late arrival · ${hotel.lateArrivalTime}',
                   subtitle: 'Harbor Hotel confirmed late check-in',
-                  trailing: AeroPillBadge.fromStatus(hotel.lateArrivalStatus ?? 'Accepted'),
+                  trailing: AeroPillBadge.fromStatus(
+                    hotel.lateArrivalStatus ?? 'Accepted',
+                  ),
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) => AssistanceListPage(
                           tripId: tripId,
                           flightTitle: 'Flight JY 214',
-                          subtitle: 'Mira Saleh · 25 Dec · Damascus to Istanbul',
+                          subtitle:
+                              'Mira Saleh · 25 Dec · Damascus to Istanbul',
                         ),
                       ),
                     );
@@ -119,7 +127,8 @@ class TransferDetailPage extends StatelessWidget {
             AeroServiceHeader(
               icon: Icons.directions_car_filled_rounded,
               title: transfer.providerName,
-              subtitle: '${transfer.bookingRef} · Vehicle ${transfer.vehicleRef}',
+              subtitle:
+                  '${transfer.bookingRef} · Vehicle ${transfer.vehicleRef}',
               badge: AeroPillBadge.fromStatus(transfer.status),
             ),
             LiquidGlassContainer(
@@ -133,7 +142,10 @@ class TransferDetailPage extends StatelessWidget {
                     children: [
                       const Text(
                         'Scheduled pickup',
-                        style: TextStyle(fontSize: 13.5, color: AppColors.textSecondary),
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                       Text(
                         transfer.pickupTime,
@@ -180,7 +192,8 @@ class TransferDetailPage extends StatelessWidget {
               child: AeroListRow(
                 icon: Icons.sync_alt_rounded,
                 title: 'Pickup change request',
-                subtitle: '${transfer.originalPickupTime} → ${transfer.pickupTime}',
+                subtitle:
+                    '${transfer.originalPickupTime} → ${transfer.pickupTime}',
                 trailing: AeroPillBadge.fromStatus(transfer.requestStatus),
                 onTap: () {
                   Navigator.of(context).push(
@@ -197,7 +210,9 @@ class TransferDetailPage extends StatelessWidget {
             const SizedBox(height: 18),
             if (!transfer.isShared)
               AeroPrimaryButton(
-                label: isCancelledTrip ? 'Reschedule or cancel pickup' : 'Request pickup change',
+                label: isCancelledTrip
+                    ? 'Reschedule or cancel pickup'
+                    : 'Request pickup change',
                 onPressed: () {
                   Navigator.of(context).push(
                     MaterialPageRoute(
@@ -243,7 +258,10 @@ class _StopRow extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textMuted,
+                ),
               ),
               Text(
                 value,
@@ -310,7 +328,10 @@ class _LinkServicePageState extends State<LinkServicePage> {
             const SizedBox(height: 4),
             Text(
               widget.tripSubtitle,
-              style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppColors.textSecondary,
+              ),
             ),
             const SizedBox(height: 16),
             AeroSegmentedControl<String>(
@@ -334,7 +355,9 @@ class _LinkServicePageState extends State<LinkServicePage> {
               child: Column(
                 children: [
                   AeroGlassTextField(
-                    label: _selectedType == 'Hotel' ? 'Hotel name' : 'Transfer provider',
+                    label: _selectedType == 'Hotel'
+                        ? 'Hotel name'
+                        : 'Transfer provider',
                     controller: _partnerCtrl,
                   ),
                   const SizedBox(height: 14),
@@ -347,8 +370,11 @@ class _LinkServicePageState extends State<LinkServicePage> {
                   AeroPrimaryButton(
                     label: 'Continue',
                     onPressed: () {
-                      if (_partnerCtrl.text.trim().isEmpty || _refCtrl.text.trim().isEmpty) {
-                        setState(() => _error = 'Enter both partner name and reservation reference.');
+                      if (_partnerCtrl.text.trim().isEmpty ||
+                          _refCtrl.text.trim().isEmpty) {
+                        setState(
+                          () => _error = 'Enter both partner name and reservation reference.',
+                        );
                         return;
                       }
                       Navigator.of(context).push(
@@ -415,7 +441,8 @@ class _VerifyServicePageState extends State<VerifyServicePage> {
                   ? Icons.hotel_rounded
                   : Icons.directions_car_rounded,
               title: widget.providerName,
-              subtitle: 'Reference ${widget.reservationRef} · Enter provider code',
+              subtitle:
+                  'Reference ${widget.reservationRef} · Enter provider code',
             ),
             LiquidGlassContainer(
               borderRadius: 26,
@@ -438,13 +465,13 @@ class _VerifyServicePageState extends State<VerifyServicePage> {
                         return;
                       }
                       context.read<ServicesBloc>().add(
-                            ServiceLinkSubmitted(
-                              tripId: widget.tripId,
-                              serviceType: widget.serviceType,
-                              providerName: widget.providerName,
-                              reservationRef: widget.reservationRef,
-                            ),
-                          );
+                        ServiceLinkSubmitted(
+                          tripId: widget.tripId,
+                          serviceType: widget.serviceType,
+                          providerName: widget.providerName,
+                          reservationRef: widget.reservationRef,
+                        ),
+                      );
                       Navigator.of(context).pushReplacement(
                         MaterialPageRoute(
                           builder: (_) => LinkedServiceSuccessPage(
@@ -493,7 +520,10 @@ class LinkedServiceSuccessPage extends StatelessWidget {
                   : Icons.directions_car_rounded,
               title: providerName,
               subtitle: '$serviceType · $reservationRef',
-              badge: const AeroPillBadge(label: 'Linked', tone: AeroPillTone.ok),
+              badge: const AeroPillBadge(
+                label: 'Linked',
+                tone: AeroPillTone.ok,
+              ),
             ),
             LiquidGlassContainer(
               borderRadius: 26,
@@ -504,9 +534,15 @@ class LinkedServiceSuccessPage extends StatelessWidget {
                   const Divider(height: 1),
                   AeroKeyValueRow(label: 'Provider', value: providerName),
                   const Divider(height: 1),
-                  AeroKeyValueRow(label: 'Reservation ref', value: reservationRef),
+                  AeroKeyValueRow(
+                    label: 'Reservation ref',
+                    value: reservationRef,
+                  ),
                   const Divider(height: 1),
-                  const AeroKeyValueRow(label: 'Monitoring', value: 'Active with flight'),
+                  const AeroKeyValueRow(
+                    label: 'Monitoring',
+                    value: 'Active with flight',
+                  ),
                 ],
               ),
             ),
@@ -573,7 +609,10 @@ class _TransferChangePageState extends State<TransferChangePage> {
             const SizedBox(height: 4),
             Text(
               '${widget.transfer.providerName} · ${widget.transfer.bookingRef}',
-              style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppColors.textSecondary,
+              ),
             ),
             const SizedBox(height: 16),
             AeroSegmentedControl<String>(
@@ -595,7 +634,8 @@ class _TransferChangePageState extends State<TransferChangePage> {
                 children: [
                   AeroKeyValueRow(
                     label: 'Current pickup',
-                    value: '${widget.transfer.pickupTime} · ${widget.transfer.pickupLocation}',
+                    value:
+                        '${widget.transfer.pickupTime} · ${widget.transfer.pickupLocation}',
                   ),
                   if (_action == 'Reschedule') ...[
                     const Divider(height: 20),
@@ -625,9 +665,14 @@ class _TransferChangePageState extends State<TransferChangePage> {
                     label: 'Review request',
                     onPressed: () {
                       if (_action == 'Reschedule') {
-                        final dt = DateTime.tryParse('${_dateCtrl.text.trim()} ${_timeCtrl.text.trim()}:00');
+                        final dt = DateTime.tryParse(
+                          '${_dateCtrl.text.trim()} ${_timeCtrl.text.trim()}:00',
+                        );
                         if (dt == null) {
-                          setState(() => _error = 'Use valid YYYY-MM-DD date and HH:MM time.');
+                          setState(
+                            () => _error =
+                                'Use valid YYYY-MM-DD date and HH:MM time.',
+                          );
                           return;
                         }
                       }
@@ -672,7 +717,8 @@ class ReviewTransferRequestPage extends StatefulWidget {
   });
 
   @override
-  State<ReviewTransferRequestPage> createState() => _ReviewTransferRequestPageState();
+  State<ReviewTransferRequestPage> createState() =>
+      _ReviewTransferRequestPageState();
 }
 
 class _ReviewTransferRequestPageState extends State<ReviewTransferRequestPage> {
@@ -682,7 +728,9 @@ class _ReviewTransferRequestPageState extends State<ReviewTransferRequestPage> {
   Widget build(BuildContext context) {
     final isCancel = widget.actionType == 'Cancel';
     return AeroScaffold(
-      topBar: AeroGlassBackBar(title: _submitted ? 'Request sent' : 'Review request'),
+      topBar: AeroGlassBackBar(
+        title: _submitted ? 'Request sent' : 'Review request',
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
         child: Column(
@@ -695,7 +743,8 @@ class _ReviewTransferRequestPageState extends State<ReviewTransferRequestPage> {
               title: _submitted
                   ? 'Request submitted'
                   : (isCancel ? 'Cancel transfer?' : 'Confirm new pickup'),
-              subtitle: '${widget.transfer.providerName} · ${widget.transfer.bookingRef}',
+              subtitle:
+                  '${widget.transfer.providerName} · ${widget.transfer.bookingRef}',
               badge: AeroPillBadge(
                 label: _submitted ? 'Submitted' : widget.actionType,
                 tone: _submitted ? AeroPillTone.ok : AeroPillTone.wait,
@@ -706,9 +755,15 @@ class _ReviewTransferRequestPageState extends State<ReviewTransferRequestPage> {
               padding: const EdgeInsets.all(18),
               child: Column(
                 children: [
-                  AeroKeyValueRow(label: 'Partner', value: widget.transfer.providerName),
+                  AeroKeyValueRow(
+                    label: 'Partner',
+                    value: widget.transfer.providerName,
+                  ),
                   const Divider(height: 1),
-                  AeroKeyValueRow(label: 'Booking ref', value: widget.transfer.bookingRef),
+                  AeroKeyValueRow(
+                    label: 'Booking ref',
+                    value: widget.transfer.bookingRef,
+                  ),
                   const Divider(height: 1),
                   AeroKeyValueRow(
                     label: 'Requested action',
@@ -722,19 +777,24 @@ class _ReviewTransferRequestPageState extends State<ReviewTransferRequestPage> {
             const SizedBox(height: 20),
             if (!_submitted)
               AeroPrimaryButton(
-                label: isCancel ? 'Send cancellation request' : 'Send reschedule request',
+                label: isCancel
+                    ? 'Send cancellation request'
+                    : 'Send reschedule request',
                 onPressed: () {
                   context.read<ServicesBloc>().add(
-                        TransferChangeSubmitted(
-                          tripId: widget.tripId,
-                          transferId: widget.transfer.id,
-                          actionType: widget.actionType,
-                          requestedDate: widget.requestedDate,
-                          requestedTime: widget.requestedTime,
-                        ),
-                      );
+                    TransferChangeSubmitted(
+                      tripId: widget.tripId,
+                      transferId: widget.transfer.id,
+                      actionType: widget.actionType,
+                      requestedDate: widget.requestedDate,
+                      requestedTime: widget.requestedTime,
+                    ),
+                  );
                   setState(() => _submitted = true);
-                  showAeroToast(context, 'Request sent to ${widget.transfer.providerName}.');
+                  showAeroToast(
+                    context,
+                    'Request sent to ${widget.transfer.providerName}.',
+                  );
                 },
               )
             else

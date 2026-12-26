@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:traveller_manager/core/theme/app_colors.dart';
 import 'package:traveller_manager/core/widgets/aero_widgets.dart';
 import 'package:traveller_manager/core/widgets/liquid_glass_container.dart';
@@ -92,7 +92,10 @@ class AccountPage extends StatelessWidget {
               const AeroSectionHeader(title: 'Preferences & access'),
               LiquidGlassContainer(
                 borderRadius: 26,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 6,
+                ),
                 child: Column(
                   children: [
                     AeroListRow(
@@ -134,7 +137,8 @@ class AccountPage extends StatelessWidget {
                       onTap: () {
                         Navigator.of(context).push(
                           MaterialPageRoute(
-                            builder: (_) => NotificationsPrefsPage(userId: userId),
+                            builder: (_) =>
+                                NotificationsPrefsPage(userId: userId),
                           ),
                         );
                       },
@@ -250,11 +254,11 @@ class _EditContactPageState extends State<EditContactPage> {
                         return;
                       }
                       context.read<AccountBloc>().add(
-                            AccountContactEmailSaved(
-                              userId: widget.userId,
-                              contactEmail: email,
-                            ),
-                          );
+                        AccountContactEmailSaved(
+                          userId: widget.userId,
+                          contactEmail: email,
+                        ),
+                      );
                       context.read<AuthBloc>().add(AuthUserUpdated(email));
                       showAeroToast(context, 'Contact email saved.');
                       Navigator.of(context).pop();
@@ -357,17 +361,19 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                           return;
                         }
                         if (_newCtrl.text != _confirmCtrl.text) {
-                          setState(() => _error = 'New passwords do not match.');
+                          setState(
+                            () => _error = 'New passwords do not match.',
+                          );
                           return;
                         }
                         setState(() => _error = null);
                         context.read<AccountBloc>().add(
-                              AccountPasswordChanged(
-                                userId: widget.userId,
-                                currentPassword: _currentCtrl.text,
-                                newPassword: _newCtrl.text,
-                              ),
-                            );
+                          AccountPasswordChanged(
+                            userId: widget.userId,
+                            currentPassword: _currentCtrl.text,
+                            newPassword: _newCtrl.text,
+                          ),
+                        );
                       },
                     ),
                   ],
@@ -403,7 +409,8 @@ class _NotificationsPrefsPageState extends State<NotificationsPrefsPage> {
       topBar: const AeroGlassBackBar(title: 'Notifications'),
       body: BlocBuilder<AccountBloc, AccountState>(
         builder: (context, state) {
-          final prefs = state.prefs ??
+          final prefs =
+              state.prefs ??
               NotificationPrefsEntity(
                 userId: widget.userId,
                 pushEnabled: true,
@@ -432,40 +439,50 @@ class _NotificationsPrefsPageState extends State<NotificationsPrefsPage> {
                 const SizedBox(height: 6),
                 const Text(
                   'Choose which trip updates you want to receive.',
-                  style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: 18),
                 LiquidGlassContainer(
                   borderRadius: 26,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
                   child: Column(
                     children: [
                       _PrefSwitchRow(
                         title: 'Push notifications',
                         subtitle: 'Receive real-time alerts on this device',
                         value: prefs.pushEnabled,
-                        onChanged: (v) => update(prefs.copyWith(pushEnabled: v)),
+                        onChanged: (v) =>
+                            update(prefs.copyWith(pushEnabled: v)),
                       ),
                       const Divider(height: 1),
                       _PrefSwitchRow(
                         title: 'Flight changes',
                         subtitle: 'Gate, departure, arrival, and cancellations',
                         value: prefs.flightChanges,
-                        onChanged: (v) => update(prefs.copyWith(flightChanges: v)),
+                        onChanged: (v) =>
+                            update(prefs.copyWith(flightChanges: v)),
                       ),
                       const Divider(height: 1),
                       _PrefSwitchRow(
                         title: 'Assistance',
                         subtitle: 'Hotel and airport pickup partner updates',
                         value: prefs.assistanceUpdates,
-                        onChanged: (v) => update(prefs.copyWith(assistanceUpdates: v)),
+                        onChanged: (v) =>
+                            update(prefs.copyWith(assistanceUpdates: v)),
                       ),
                       const Divider(height: 1),
                       _PrefSwitchRow(
                         title: 'Predictions',
                         subtitle: 'Early delay outlook and weather warnings',
                         value: prefs.delayPredictions,
-                        onChanged: (v) => update(prefs.copyWith(delayPredictions: v)),
+                        onChanged: (v) =>
+                            update(prefs.copyWith(delayPredictions: v)),
                       ),
                     ],
                   ),
@@ -513,7 +530,10 @@ class _PrefSwitchRow extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: const TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ],
             ),
@@ -606,12 +626,18 @@ class BookingAccessPage extends StatelessWidget {
                 const SizedBox(height: 4),
                 const Text(
                   'Control who can view and manage each booking.',
-                  style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const AeroSectionHeader(title: 'Shared by me'),
                 LiquidGlassContainer(
                   borderRadius: 26,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
                   child: state.sharedByMe.isEmpty
                       ? const Padding(
                           padding: EdgeInsets.all(14),
@@ -622,7 +648,11 @@ class BookingAccessPage extends StatelessWidget {
                         )
                       : Column(
                           children: [
-                            for (int i = 0; i < state.sharedByMe.length; i++) ...[
+                            for (
+                              int i = 0;
+                              i < state.sharedByMe.length;
+                              i++
+                            ) ...[
                               if (i > 0) const Divider(height: 1),
                               AeroListRow(
                                 icon: Icons.verified_user_outlined,
@@ -658,22 +688,32 @@ class BookingAccessPage extends StatelessWidget {
                   icon: Icons.person_add_alt_1_rounded,
                   onPressed: () {
                     Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const GrantAccessPage()),
+                      MaterialPageRoute(
+                        builder: (_) => const GrantAccessPage(),
+                      ),
                     );
                   },
                 ),
                 const AeroSectionHeader(title: 'Managing for others'),
                 LiquidGlassContainer(
                   borderRadius: 26,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
                   child: Column(
                     children: [
-                      for (int i = 0; i < state.managingForOthers.length; i++) ...[
+                      for (
+                        int i = 0;
+                        i < state.managingForOthers.length;
+                        i++
+                      ) ...[
                         if (i > 0) const Divider(height: 1),
                         AeroListRow(
                           icon: Icons.luggage_rounded,
                           title: state.managingForOthers[i].travelerName,
-                          subtitle: '${state.managingForOthers[i].flightNumber} · 25 Dec',
+                          subtitle:
+                              '${state.managingForOthers[i].flightNumber} · 25 Dec',
                           showChevron: true,
                           onTap: () {
                             Navigator.of(context).push(
@@ -745,7 +785,10 @@ class _GrantAccessPageState extends State<GrantAccessPage> {
               padding: const EdgeInsets.all(18),
               child: Column(
                 children: [
-                  const AeroKeyValueRow(label: 'Booking', value: 'JY 214 · 25 Dec'),
+                  const AeroKeyValueRow(
+                    label: 'Booking',
+                    value: 'JY 214 · 25 Dec',
+                  ),
                   const Divider(height: 20),
                   AeroGlassTextField(
                     label: 'Recipient login email',
@@ -764,7 +807,8 @@ class _GrantAccessPageState extends State<GrantAccessPage> {
                       }
                       Navigator.of(context).push(
                         MaterialPageRoute(
-                          builder: (_) => GrantAccessConfirmPage(recipientEmail: email),
+                          builder: (_) =>
+                              GrantAccessConfirmPage(recipientEmail: email),
                         ),
                       );
                     },
@@ -814,12 +858,12 @@ class GrantAccessConfirmPage extends StatelessWidget {
               label: 'Grant access',
               onPressed: () {
                 context.read<AccountBloc>().add(
-                      AccountGrantAccessSubmitted(
-                        tripId: 'trip_jy214_mira',
-                        flightNumber: 'JY 214',
-                        recipientEmail: recipientEmail,
-                      ),
-                    );
+                  AccountGrantAccessSubmitted(
+                    tripId: 'trip_jy214_mira',
+                    flightNumber: 'JY 214',
+                    recipientEmail: recipientEmail,
+                  ),
+                );
                 showAeroToast(context, 'Access granted to $recipientEmail.');
                 Navigator.of(context).pop();
                 Navigator.of(context).pop();
@@ -867,9 +911,9 @@ class RevokeAccessConfirmPage extends StatelessWidget {
             AeroDangerButton(
               label: 'Revoke access',
               onPressed: () {
-                context
-                    .read<AccountBloc>()
-                    .add(AccountRevokeAccessSubmitted(access.id));
+                context.read<AccountBloc>().add(
+                  AccountRevokeAccessSubmitted(access.id),
+                );
                 Navigator.of(context).pushReplacement(
                   MaterialPageRoute(
                     builder: (_) => SharedPermissionsInfoPage(
@@ -907,7 +951,9 @@ class SharedPermissionsInfoPage extends StatelessWidget {
         child: Column(
           children: [
             AeroEmptyStateCard(
-              icon: isRevoked ? Icons.block_rounded : Icons.verified_user_rounded,
+              icon: isRevoked
+                  ? Icons.block_rounded
+                  : Icons.verified_user_rounded,
               title: isRevoked ? 'Access has ended' : 'Shared permissions',
               subtitle: isRevoked
                   ? '${access.maskedEmail} can no longer view or manage ${access.flightNumber}.'

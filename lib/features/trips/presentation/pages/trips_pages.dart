@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:traveller_manager/core/theme/app_colors.dart';
 import 'package:traveller_manager/core/widgets/aero_widgets.dart';
@@ -44,16 +44,19 @@ class HomePage extends StatelessWidget {
                 AeroEmptyStateCard(
                   icon: Icons.wifi_off_rounded,
                   title: 'You’re offline',
-                  subtitle:
-                      'Live flight updates are paused, but your saved trips remain available.',
+                  subtitle: 'Live flight updates are paused, but your saved trips remain available.',
                   primaryLabel: 'Retry',
                   onPrimary: () {
-                    context.read<TripsBloc>().add(const TripsOfflineToggled(false));
+                    context.read<TripsBloc>().add(
+                      const TripsOfflineToggled(false),
+                    );
                     showAeroToast(context, 'Your itinerary is up to date.');
                   },
                   secondaryLabel: 'View saved trips',
                   onSecondary: () {
-                    context.read<TripsBloc>().add(const TripsOfflineToggled(false));
+                    context.read<TripsBloc>().add(
+                      const TripsOfflineToggled(false),
+                    );
                     onOpenTripsTab();
                   },
                 ),
@@ -100,9 +103,9 @@ class HomePage extends StatelessWidget {
                   AeroCircleIconButton(
                     icon: Icons.wifi_off_rounded,
                     tooltip: 'Preview offline mode',
-                    onTap: () => context
-                        .read<TripsBloc>()
-                        .add(const TripsOfflineToggled(true)),
+                    onTap: () => context.read<TripsBloc>().add(
+                      const TripsOfflineToggled(true),
+                    ),
                   ),
                 ],
               ),
@@ -111,8 +114,12 @@ class HomePage extends StatelessWidget {
                 FlightTicketCard(
                   trip: primary,
                   onTap: () {
-                    context.read<TripsBloc>().add(TripDetailRequested(primary.id));
-                    context.read<ServicesBloc>().add(ServicesLoadForTrip(primary.id));
+                    context.read<TripsBloc>().add(
+                      TripDetailRequested(primary.id),
+                    );
+                    context.read<ServicesBloc>().add(
+                      ServicesLoadForTrip(primary.id),
+                    );
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) => TripDetailPage(trip: primary),
@@ -130,7 +137,8 @@ class HomePage extends StatelessWidget {
                         builder: (_) => DelayOutlookPage(
                           trip: primary,
                           prediction: prediction,
-                          weather: tripsState.selectedDetail?.weather ?? const [],
+                          weather:
+                              tripsState.selectedDetail?.weather ?? const [],
                         ),
                       ),
                     );
@@ -184,12 +192,17 @@ class HomePage extends StatelessWidget {
                 const AeroSectionHeader(title: 'Travel services'),
                 LiquidGlassContainer(
                   borderRadius: 26,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
                   child: Column(
                     children: [
                       AeroListRow(
                         icon: Icons.bed_rounded,
-                        title: servicesState.bundle.hotel?.hotelName ?? 'Harbor Hotel',
+                        title:
+                            servicesState.bundle.hotel?.hotelName ??
+                            'Harbor Hotel',
                         subtitle: 'Karaköy, Istanbul · Late arrival 16:30',
                         trailing: const AeroPillBadge(
                           label: 'Confirmed',
@@ -212,11 +225,14 @@ class HomePage extends StatelessWidget {
                       const Divider(height: 1),
                       AeroListRow(
                         icon: Icons.directions_car_filled_rounded,
-                        title: servicesState.bundle.transfer?.providerName ?? 'Airport pickup',
+                        title:
+                            servicesState.bundle.transfer?.providerName ??
+                            'Airport pickup',
                         subtitle:
                             '${servicesState.bundle.transfer?.pickupTime ?? '15:30'} · Arrivals Exit 2',
                         trailing: AeroPillBadge.fromStatus(
-                          servicesState.bundle.transfer?.requestStatus ?? 'Pending',
+                          servicesState.bundle.transfer?.requestStatus ??
+                              'Pending',
                         ),
                         onTap: () {
                           final tr = servicesState.bundle.transfer;
@@ -292,9 +308,8 @@ class TripsPage extends StatelessWidget {
                   ('cancelled', 'Cancelled'),
                 ],
                 selected: state.selectedCategory,
-                onChanged: (cat) => context
-                    .read<TripsBloc>()
-                    .add(TripsCategoryChanged(cat)),
+                onChanged: (cat) =>
+                    context.read<TripsBloc>().add(TripsCategoryChanged(cat)),
               ),
               const SizedBox(height: 12),
               Row(
@@ -303,9 +318,9 @@ class TripsPage extends StatelessWidget {
                     AeroFilterChip(
                       label: label,
                       selected: state.ownershipFilter == label,
-                      onTap: () => context
-                          .read<TripsBloc>()
-                          .add(TripsOwnershipFilterChanged(label)),
+                      onTap: () => context.read<TripsBloc>().add(
+                        TripsOwnershipFilterChanged(label),
+                      ),
                     ),
                     const SizedBox(width: 8),
                   ],
@@ -316,12 +331,13 @@ class TripsPage extends StatelessWidget {
                 AeroEmptyStateCard(
                   icon: Icons.luggage_rounded,
                   title: 'No trips here',
-                  subtitle:
-                      'Link an airline booking to start tracking delays, hotel stays, and airport transfers.',
+                  subtitle: 'Link an airline booking to start tracking delays, hotel stays, and airport transfers.',
                   primaryLabel: 'Link booking',
                   onPrimary: () {
                     Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const LinkBookingPage()),
+                      MaterialPageRoute(
+                        builder: (_) => const LinkBookingPage(),
+                      ),
                     );
                   },
                   secondaryLabel: 'Refresh',
@@ -337,8 +353,12 @@ class TripsPage extends StatelessWidget {
                       FlightTicketCard(
                         trip: trip,
                         onTap: () {
-                          context.read<TripsBloc>().add(TripDetailRequested(trip.id));
-                          context.read<ServicesBloc>().add(ServicesLoadForTrip(trip.id));
+                          context.read<TripsBloc>().add(
+                            TripDetailRequested(trip.id),
+                          );
+                          context.read<ServicesBloc>().add(
+                            ServicesLoadForTrip(trip.id),
+                          );
                           Navigator.of(context).push(
                             MaterialPageRoute(
                               builder: (_) => TripDetailPage(trip: trip),
@@ -416,7 +436,10 @@ class _TripDetailPageState extends State<TripDetailPage> {
                   ],
                 ),
                 if (trip.isManaged)
-                  const AeroPillBadge(label: 'Shared access', tone: AeroPillTone.info),
+                  const AeroPillBadge(
+                    label: 'Shared access',
+                    tone: AeroPillTone.info,
+                  ),
               ],
             ),
             const SizedBox(height: 14),
@@ -456,7 +479,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
                   if (trip.disruptionReason != null) ...[
                     const Divider(height: 1),
                     AeroKeyValueRow(
-                      label: trip.isCancelled ? 'Cancellation reason' : 'Update note',
+                      label: trip.isCancelled
+                          ? 'Cancellation reason'
+                          : 'Update note',
                       value: trip.disruptionReason!,
                     ),
                   ],
@@ -467,7 +492,10 @@ class _TripDetailPageState extends State<TripDetailPage> {
               const AeroSectionHeader(title: 'Flight intelligence'),
               LiquidGlassContainer(
                 borderRadius: 26,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 6,
+                ),
                 child: Column(
                   children: [
                     AeroListRow(
@@ -542,7 +570,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
                       title: services.hotel!.hotelName,
                       subtitle:
                           '${services.hotel!.checkIn} – ${services.hotel!.checkOut} · ${services.hotel!.reservationRef}',
-                      trailing: AeroPillBadge.fromStatus(services.hotel!.status),
+                      trailing: AeroPillBadge.fromStatus(
+                        services.hotel!.status,
+                      ),
                       onTap: () {
                         Navigator.of(context).push(
                           MaterialPageRoute(
@@ -562,7 +592,9 @@ class _TripDetailPageState extends State<TripDetailPage> {
                       title: services.transfer!.providerName,
                       subtitle:
                           '${services.transfer!.pickupTime} · ${services.transfer!.bookingRef}',
-                      trailing: AeroPillBadge.fromStatus(services.transfer!.status),
+                      trailing: AeroPillBadge.fromStatus(
+                        services.transfer!.status,
+                      ),
                       onTap: () {
                         Navigator.of(context).push(
                           MaterialPageRoute(
@@ -590,9 +622,15 @@ class _TripDetailPageState extends State<TripDetailPage> {
                   ],
                   AeroListRow(
                     icon: Icons.support_agent_rounded,
-                    iconBg: trip.isCancelled ? AppColors.dangerBg : AppColors.infoBg,
-                    iconColor: trip.isCancelled ? AppColors.danger : AppColors.cobalt,
-                    title: trip.isCancelled ? 'Cancellation assistance' : 'Assistance',
+                    iconBg: trip.isCancelled
+                        ? AppColors.dangerBg
+                        : AppColors.infoBg,
+                    iconColor: trip.isCancelled
+                        ? AppColors.danger
+                        : AppColors.cobalt,
+                    title: trip.isCancelled
+                        ? 'Cancellation assistance'
+                        : 'Assistance',
                     subtitle: trip.isCancelled
                         ? 'Reschedule or cancel airport pickup'
                         : 'Partner requests & case updates',
@@ -653,7 +691,9 @@ class _FlightUpdatesPageState extends State<FlightUpdatesPage> {
       topBar: AeroGlassBackBar(
         title: 'Flight updates',
         trailing: AeroCircleIconButton(
-          icon: _refreshing ? Icons.hourglass_top_rounded : Icons.refresh_rounded,
+          icon: _refreshing
+              ? Icons.hourglass_top_rounded
+              : Icons.refresh_rounded,
           tooltip: 'Check for new updates',
           onTap: _refresh,
         ),
@@ -673,7 +713,10 @@ class _FlightUpdatesPageState extends State<FlightUpdatesPage> {
             ),
             Text(
               '${t.originCity} (${t.originCode}) to ${t.destinationCity} (${t.destinationCode}) · ${t.departureDate}',
-              style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppColors.textSecondary,
+              ),
             ),
             const SizedBox(height: 14),
             LiquidGlassContainer(
@@ -681,9 +724,15 @@ class _FlightUpdatesPageState extends State<FlightUpdatesPage> {
               padding: const EdgeInsets.all(18),
               child: Column(
                 children: [
-                  AeroKeyValueRow(label: 'Scheduled arrival', value: t.scheduledArrival),
+                  AeroKeyValueRow(
+                    label: 'Scheduled arrival',
+                    value: t.scheduledArrival,
+                  ),
                   const Divider(height: 1),
-                  AeroKeyValueRow(label: 'Official arrival', value: t.actualArrival),
+                  AeroKeyValueRow(
+                    label: 'Official arrival',
+                    value: t.actualArrival,
+                  ),
                   const Divider(height: 1),
                   AeroKeyValueRow(label: 'Status', value: t.status),
                 ],
@@ -833,7 +882,10 @@ class DelayOutlookPage extends StatelessWidget {
                   const Divider(height: 1),
                   AeroKeyValueRow(label: 'Delay >= 15 min', value: '$prob%'),
                   const Divider(height: 1),
-                  AeroKeyValueRow(label: 'Cancellation risk', value: '$cancelProb%'),
+                  AeroKeyValueRow(
+                    label: 'Cancellation risk',
+                    value: '$cancelProb%',
+                  ),
                   const Divider(height: 1),
                   AeroKeyValueRow(
                     label: 'Updated',
@@ -854,13 +906,16 @@ class DelayOutlookPage extends StatelessWidget {
                       icon: weather[i].condition.toLowerCase().contains('rain')
                           ? Icons.water_drop_rounded
                           : Icons.wb_sunny_rounded,
-                      title: '${weather[i].airportCode} · ${weather[i].temperatureC}°C',
-                      subtitle: '${weather[i].condition} · ${weather[i].windowLabel}',
+                      title:
+                          '${weather[i].airportCode} · ${weather[i].temperatureC}°C',
+                      subtitle:
+                          '${weather[i].condition} · ${weather[i].windowLabel}',
                       showChevron: true,
                       onTap: () {
                         Navigator.of(context).push(
                           MaterialPageRoute(
-                            builder: (_) => AirportWeatherPage(weather: weather),
+                            builder: (_) =>
+                                AirportWeatherPage(weather: weather),
                           ),
                         );
                       },
@@ -950,7 +1005,10 @@ class AirportWeatherPage extends StatelessWidget {
                     const Divider(height: 1),
                     AeroKeyValueRow(label: 'Window', value: w.windowLabel),
                     const Divider(height: 1),
-                    AeroKeyValueRow(label: 'Visibility', value: '${w.visibilityM} m'),
+                    AeroKeyValueRow(
+                      label: 'Visibility',
+                      value: '${w.visibilityM} m',
+                    ),
                     const Divider(height: 1),
                     AeroKeyValueRow(label: 'Wind', value: '${w.windMs} m/s'),
                     const Divider(height: 1),
@@ -1016,9 +1074,15 @@ class _LinkBookingPageState extends State<LinkBookingPage> {
               padding: const EdgeInsets.all(18),
               child: Column(
                 children: [
-                  AeroGlassTextField(label: 'Airline', controller: _airlineCtrl),
+                  AeroGlassTextField(
+                    label: 'Airline',
+                    controller: _airlineCtrl,
+                  ),
                   const SizedBox(height: 14),
-                  AeroGlassTextField(label: 'Booking reference', controller: _refCtrl),
+                  AeroGlassTextField(
+                    label: 'Booking reference',
+                    controller: _refCtrl,
+                  ),
                   const SizedBox(height: 14),
                   AeroGlassTextField(
                     label: 'Passenger name',
@@ -1103,7 +1167,10 @@ class _VerifyBookingPageState extends State<VerifyBookingPage> {
             const SizedBox(height: 6),
             Text(
               'Enter the 6-digit code sent to the contact email on ${widget.bookingRef}.',
-              style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppColors.textSecondary,
+              ),
             ),
             const SizedBox(height: 18),
             LiquidGlassContainer(
@@ -1123,7 +1190,9 @@ class _VerifyBookingPageState extends State<VerifyBookingPage> {
                     label: 'Verify booking',
                     onPressed: () {
                       if (_codeCtrl.text.trim().length != 6) {
-                        setState(() => _error = 'Enter the 6-digit airline code.');
+                        setState(
+                          () => _error = 'Enter the 6-digit airline code.',
+                        );
                         return;
                       }
                       Navigator.of(context).pushReplacement(
@@ -1170,7 +1239,9 @@ class _PreviewBookingPageState extends State<PreviewBookingPage> {
   @override
   Widget build(BuildContext context) {
     return AeroScaffold(
-      topBar: AeroGlassBackBar(title: _linked ? 'Flight linked' : 'Review booking'),
+      topBar: AeroGlassBackBar(
+        title: _linked ? 'Flight linked' : 'Review booking',
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
         child: Column(
@@ -1190,13 +1261,25 @@ class _PreviewBookingPageState extends State<PreviewBookingPage> {
               padding: const EdgeInsets.all(18),
               child: Column(
                 children: [
-                  AeroKeyValueRow(label: 'Passenger', value: widget.passengerName),
+                  AeroKeyValueRow(
+                    label: 'Passenger',
+                    value: widget.passengerName,
+                  ),
                   const Divider(height: 1),
-                  AeroKeyValueRow(label: 'Booking ref', value: widget.bookingRef),
+                  AeroKeyValueRow(
+                    label: 'Booking ref',
+                    value: widget.bookingRef,
+                  ),
                   const Divider(height: 1),
-                  const AeroKeyValueRow(label: 'Route', value: 'Damascus → Istanbul'),
+                  const AeroKeyValueRow(
+                    label: 'Route',
+                    value: 'Damascus → Istanbul',
+                  ),
                   const Divider(height: 1),
-                  const AeroKeyValueRow(label: 'Schedule', value: '29 Dec · 08:00 – 10:00'),
+                  const AeroKeyValueRow(
+                    label: 'Schedule',
+                    value: '29 Dec · 08:00 – 10:00',
+                  ),
                 ],
               ),
             ),
@@ -1206,12 +1289,12 @@ class _PreviewBookingPageState extends State<PreviewBookingPage> {
                 label: 'Add to my trips',
                 onPressed: () {
                   context.read<TripsBloc>().add(
-                        TripLinkSubmitted(
-                          airline: widget.airline,
-                          bookingRef: widget.bookingRef,
-                          passengerName: widget.passengerName,
-                        ),
-                      );
+                    TripLinkSubmitted(
+                      airline: widget.airline,
+                      bookingRef: widget.bookingRef,
+                      passengerName: widget.passengerName,
+                    ),
+                  );
                   setState(() => _linked = true);
                   showAeroToast(context, 'JY 221 saved to SQLite.');
                 },

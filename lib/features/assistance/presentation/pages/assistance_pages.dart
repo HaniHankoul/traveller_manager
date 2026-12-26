@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:traveller_manager/core/theme/app_colors.dart';
 import 'package:traveller_manager/core/widgets/aero_widgets.dart';
@@ -52,14 +52,19 @@ class _AssistanceListPageState extends State<AssistanceListPage> {
                 const SizedBox(height: 4),
                 Text(
                   widget.subtitle,
-                  style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const AeroSectionHeader(title: 'Active cases'),
                 if (state.isLoading)
-                  const Center(child: Padding(
-                    padding: EdgeInsets.all(24),
-                    child: CircularProgressIndicator(),
-                  ))
+                  const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(24),
+                      child: CircularProgressIndicator(),
+                    ),
+                  )
                 else if (state.cases.isEmpty)
                   const AeroEmptyStateCard(
                     icon: Icons.support_agent_rounded,
@@ -69,7 +74,10 @@ class _AssistanceListPageState extends State<AssistanceListPage> {
                 else
                   LiquidGlassContainer(
                     borderRadius: 26,
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 6,
+                    ),
                     child: Column(
                       children: [
                         for (int i = 0; i < state.cases.length; i++) ...[
@@ -86,7 +94,9 @@ class _AssistanceListPageState extends State<AssistanceListPage> {
                                 : AppColors.warning,
                             title: state.cases[i].title,
                             subtitle: state.cases[i].triggerSource,
-                            trailing: AeroPillBadge.fromStatus(state.cases[i].status),
+                            trailing: AeroPillBadge.fromStatus(
+                              state.cases[i].status,
+                            ),
                             onTap: () {
                               Navigator.of(context).push(
                                 MaterialPageRoute(
@@ -124,9 +134,9 @@ class _CaseDetailPageState extends State<CaseDetailPage> {
   @override
   void initState() {
     super.initState();
-    context
-        .read<AssistanceBloc>()
-        .add(AssistanceLoadCaseRequests(widget.assistanceCase.id));
+    context.read<AssistanceBloc>().add(
+      AssistanceLoadCaseRequests(widget.assistanceCase.id),
+    );
   }
 
   @override
@@ -175,7 +185,10 @@ class _CaseDetailPageState extends State<CaseDetailPage> {
                 const AeroSectionHeader(title: 'Partner requests'),
                 LiquidGlassContainer(
                   borderRadius: 26,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
                   child: state.requests.isEmpty
                       ? const Padding(
                           padding: EdgeInsets.all(14),
@@ -195,7 +208,9 @@ class _CaseDetailPageState extends State<CaseDetailPage> {
                                 title: state.requests[i].partnerName,
                                 subtitle:
                                     '${state.requests[i].title} · ${state.requests[i].originalValue} → ${state.requests[i].requestedValue}',
-                                trailing: AeroPillBadge.fromStatus(state.requests[i].status),
+                                trailing: AeroPillBadge.fromStatus(
+                                  state.requests[i].status,
+                                ),
                                 onTap: () {
                                   Navigator.of(context).push(
                                     MaterialPageRoute(
@@ -254,11 +269,20 @@ class RequestDetailPage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AeroKeyValueRow(label: 'Original', value: current.originalValue),
+                      AeroKeyValueRow(
+                        label: 'Original',
+                        value: current.originalValue,
+                      ),
                       const Divider(height: 1),
-                      AeroKeyValueRow(label: 'Requested', value: current.requestedValue),
+                      AeroKeyValueRow(
+                        label: 'Requested',
+                        value: current.requestedValue,
+                      ),
                       const Divider(height: 1),
-                      AeroKeyValueRow(label: 'Last update', value: current.updatedLabel),
+                      AeroKeyValueRow(
+                        label: 'Last update',
+                        value: current.updatedLabel,
+                      ),
                       const Divider(height: 16),
                       Text(
                         current.details,
@@ -271,7 +295,9 @@ class RequestDetailPage extends StatelessWidget {
                     ],
                   ),
                 ),
-                const AeroSectionHeader(title: 'Simulate partner response (local SQLite)'),
+                const AeroSectionHeader(
+                  title: 'Simulate partner response (local SQLite)',
+                ),
                 Row(
                   children: [
                     Expanded(
@@ -280,13 +306,16 @@ class RequestDetailPage extends StatelessWidget {
                         textColor: AppColors.success,
                         onPressed: () {
                           context.read<AssistanceBloc>().add(
-                                AssistanceUpdateRequestStatus(
-                                  requestId: current.id,
-                                  caseId: current.caseId,
-                                  status: 'Accepted',
-                                ),
-                              );
-                          showAeroToast(context, 'Marked as Accepted in SQLite.');
+                            AssistanceUpdateRequestStatus(
+                              requestId: current.id,
+                              caseId: current.caseId,
+                              status: 'Accepted',
+                            ),
+                          );
+                          showAeroToast(
+                            context,
+                            'Marked as Accepted in SQLite.',
+                          );
                         },
                       ),
                     ),
@@ -296,13 +325,16 @@ class RequestDetailPage extends StatelessWidget {
                         label: 'Decline',
                         onPressed: () {
                           context.read<AssistanceBloc>().add(
-                                AssistanceUpdateRequestStatus(
-                                  requestId: current.id,
-                                  caseId: current.caseId,
-                                  status: 'Declined',
-                                ),
-                              );
-                          showAeroToast(context, 'Marked as Declined in SQLite.');
+                            AssistanceUpdateRequestStatus(
+                              requestId: current.id,
+                              caseId: current.caseId,
+                              status: 'Declined',
+                            ),
+                          );
+                          showAeroToast(
+                            context,
+                            'Marked as Declined in SQLite.',
+                          );
                         },
                       ),
                     ),

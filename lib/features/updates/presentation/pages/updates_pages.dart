@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:traveller_manager/core/theme/app_colors.dart';
 import 'package:traveller_manager/core/widgets/aero_widgets.dart';
@@ -44,17 +44,17 @@ class UpdatesPage extends StatelessWidget {
                   AeroFilterChip(
                     label: 'All trips',
                     selected: state.filter == 'All trips',
-                    onTap: () => context
-                        .read<UpdatesBloc>()
-                        .add(const UpdatesFilterChanged('All trips')),
+                    onTap: () => context.read<UpdatesBloc>().add(
+                      const UpdatesFilterChanged('All trips'),
+                    ),
                   ),
                   const SizedBox(width: 8),
                   AeroFilterChip(
                     label: 'JY 214',
                     selected: state.filter == 'JY 214',
-                    onTap: () => context
-                        .read<UpdatesBloc>()
-                        .add(const UpdatesFilterChanged('JY 214')),
+                    onTap: () => context.read<UpdatesBloc>().add(
+                      const UpdatesFilterChanged('JY 214'),
+                    ),
                   ),
                 ],
               ),
@@ -68,7 +68,10 @@ class UpdatesPage extends StatelessWidget {
               else
                 LiquidGlassContainer(
                   borderRadius: 26,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
                   child: Column(
                     children: [
                       for (int i = 0; i < items.length; i++) ...[
@@ -76,7 +79,8 @@ class UpdatesPage extends StatelessWidget {
                         AeroListRow(
                           icon: _iconFor(items[i].iconType),
                           title: items[i].title,
-                          subtitle: '${items[i].flightNumber} · ${items[i].timestampLabel}',
+                          subtitle:
+                              '${items[i].flightNumber} · ${items[i].timestampLabel}',
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -98,12 +102,13 @@ class UpdatesPage extends StatelessWidget {
                             ],
                           ),
                           onTap: () {
-                            context
-                                .read<UpdatesBloc>()
-                                .add(UpdateMarkedRead(items[i].id));
+                            context.read<UpdatesBloc>().add(
+                              UpdateMarkedRead(items[i].id),
+                            );
                             Navigator.of(context).push(
                               MaterialPageRoute(
-                                builder: (_) => MessageDetailPage(message: items[i]),
+                                builder: (_) =>
+                                    MessageDetailPage(message: items[i]),
                               ),
                             );
                           },
@@ -155,7 +160,10 @@ class MessageDetailPage extends StatelessWidget {
                 children: [
                   AeroKeyValueRow(label: 'Flight', value: message.flightNumber),
                   const Divider(height: 1),
-                  AeroKeyValueRow(label: 'Channel', value: message.channelLabel),
+                  AeroKeyValueRow(
+                    label: 'Channel',
+                    value: message.channelLabel,
+                  ),
                   const Divider(height: 18),
                   Text(
                     message.body,

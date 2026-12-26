@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:traveller_manager/core/widgets/aero_widgets.dart';
 import 'package:traveller_manager/core/widgets/glass_bottom_nav.dart';
 import 'package:traveller_manager/features/account/presentation/bloc/account_bloc.dart';
@@ -27,7 +27,9 @@ class _MainShellPageState extends State<MainShellPage> {
     super.initState();
     final userId = context.read<AuthBloc>().state.user?.id ?? 'user_mira';
     context.read<TripsBloc>().add(const TripsLoadRequested());
-    context.read<ServicesBloc>().add(const ServicesLoadForTrip('trip_jy214_mira'));
+    context.read<ServicesBloc>().add(
+      const ServicesLoadForTrip('trip_jy214_mira'),
+    );
     context.read<UpdatesBloc>().add(const UpdatesLoadRequested());
     context.read<AccountBloc>().add(AccountLoadRequested(userId));
   }

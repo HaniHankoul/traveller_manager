@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:traveller_manager/core/theme/app_colors.dart';
 import 'package:traveller_manager/core/widgets/aero_widgets.dart';
 import 'package:traveller_manager/core/widgets/liquid_glass_container.dart';
@@ -8,11 +8,7 @@ class FlightTicketCard extends StatelessWidget {
   final TripEntity trip;
   final VoidCallback? onTap;
 
-  const FlightTicketCard({
-    super.key,
-    required this.trip,
-    this.onTap,
-  });
+  const FlightTicketCard({super.key, required this.trip, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -180,8 +176,8 @@ class FlightTicketCard extends StatelessWidget {
                           color: trip.isCancelled
                               ? AppColors.danger
                               : (trip.isDelayed
-                                  ? AppColors.warning
-                                  : AppColors.textPrimary),
+                                    ? AppColors.warning
+                                    : AppColors.textPrimary),
                         ),
                       ),
                     ],

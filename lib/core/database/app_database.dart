@@ -362,7 +362,8 @@ class AppDatabase {
       'trip_id': 'trip_jy214_mira',
       'time_label': '09:40',
       'title': 'Delay outlook raised to 80%',
-      'subtitle': 'Estimated delay 40 min. Partner assistance opened automatically.',
+      'subtitle':
+          'Estimated delay 40 min. Partner assistance opened automatically.',
       'sort_order': 2,
     });
     batch.insert('flight_history', {
@@ -585,7 +586,8 @@ class AppDatabase {
       'recipient_email': 'samer@example.com',
       'direction': 'shared_by_me',
       'status': 'Active',
-      'permissions_summary': 'Can view flight status, hotel, and transfer updates for JY 214.',
+      'permissions_summary':
+          'Can view flight status, hotel, and transfer updates for JY 214.',
     });
     batch.insert('booking_access', {
       'id': 'acc_managing_samer',

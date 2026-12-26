@@ -1,4 +1,4 @@
-import 'package:sqflite/sqflite.dart';
+import 'package:sqflite/sqlite_api.dart';
 import 'package:traveller_manager/core/database/app_database.dart';
 import 'package:traveller_manager/features/auth/data/models/user_model.dart';
 
@@ -52,7 +52,10 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     final parts = fullName.trim().split(RegExp(r'\s+'));
     final initials = parts.length >= 2
         ? '${parts.first[0]}${parts.last[0]}'.toUpperCase()
-        : fullName.trim().substring(0, fullName.trim().length >= 2 ? 2 : 1).toUpperCase();
+        : fullName
+              .trim()
+              .substring(0, fullName.trim().length >= 2 ? 2 : 1)
+              .toUpperCase();
     final id = 'user_${DateTime.now().millisecondsSinceEpoch}';
     final user = UserModel(
       id: id,
@@ -68,17 +71,13 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
       user.toMap(password: password),
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
-    await db.insert(
-      'notification_prefs',
-      {
-        'user_id': id,
-        'push_enabled': 1,
-        'flight_changes': 1,
-        'assistance_updates': 1,
-        'delay_predictions': 1,
-      },
-      conflictAlgorithm: ConflictAlgorithm.ignore,
-    );
+    await db.insert('notification_prefs', {
+      'user_id': id,
+      'push_enabled': 1,
+      'flight_changes': 1,
+      'assistance_updates': 1,
+      'delay_predictions': 1,
+    }, conflictAlgorithm: ConflictAlgorithm.ignore);
     return user;
   }
 
@@ -86,7 +85,12 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   Future<void> setSignedIn(String userId) async {
     final db = await appDatabase.database;
     await db.update('users', {'is_signed_in': 0});
-    await db.update('users', {'is_signed_in': 1}, where: 'id = ?', whereArgs: [userId]);
+    await db.update(
+      'users',
+      {'is_signed_in': 1},
+      where: 'id = ?',
+      whereArgs: [userId],
+    );
   }
 
   @override
