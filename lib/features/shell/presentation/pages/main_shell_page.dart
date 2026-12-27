@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:traveller_manager/core/widgets/aero_widgets.dart';
 import 'package:traveller_manager/core/widgets/glass_bottom_nav.dart';
@@ -39,32 +40,39 @@ class _MainShellPageState extends State<MainShellPage> {
     final unreadCount = context.watch<UpdatesBloc>().state.unreadCount;
 
     return AeroScaffold(
-      bottomNavigationBar: GlassBottomNav(
-        currentIndex: _currentIndex,
-        onTap: (index) => setState(() => _currentIndex = index),
-        items: [
-          const GlassNavItem(
-            icon: Icons.home_outlined,
-            activeIcon: Icons.home_rounded,
+      bottomNavigationBar: GlassTabBar.minimizable(
+        barHeight: 70,
+        tabs: [
+          const GlassTab(
+            icon: Icon(Icons.home_outlined),
+            activeIcon: Icon(Icons.home_rounded),
             label: 'Home',
           ),
-          const GlassNavItem(
-            icon: Icons.luggage_outlined,
-            activeIcon: Icons.luggage_rounded,
+          const GlassTab(
+            icon: Icon(Icons.luggage_outlined),
+            activeIcon: Icon(Icons.luggage_rounded),
             label: 'Trips',
           ),
-          GlassNavItem(
-            icon: Icons.notifications_none_rounded,
-            activeIcon: Icons.notifications_rounded,
+          const GlassTab(
+            icon: Icon(Icons.notifications_none_outlined),
+            activeIcon: Icon(Icons.notifications_none_rounded),
             label: 'Updates',
-            hasBadge: unreadCount > 0,
           ),
-          const GlassNavItem(
-            icon: Icons.person_outline_rounded,
-            activeIcon: Icons.person_rounded,
+          const GlassTab(
+            icon: Icon(Icons.person_outline_rounded),
+            activeIcon: Icon(Icons.person_rounded),
             label: 'Account',
           ),
         ],
+        selectedIndex: _currentIndex,
+        onTabSelected: (value) => value != _currentIndex
+            ? setState(() => _currentIndex = value)
+            : null,
+        // trailingButton: GlassTabBarTrailingButton(
+        //   icon: const Icon(Icons.settings),
+        //   label: 'Settings',
+        //   onTap: () {},
+        // ),
       ),
       body: IndexedStack(
         index: _currentIndex,

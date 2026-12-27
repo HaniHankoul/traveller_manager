@@ -25,14 +25,20 @@ class LiquidGlassContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget surface = GlassContainer(
-      margin: margin,
-      child: Container(
-        padding: padding,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(borderRadius),
+    Widget surface = AnimatedScale(
+      scale: onTap != null ? 0.98 : 1.0,
+      duration: Duration(milliseconds: 120),
+      curve: Curves.easeOut,
+      child: GlassContainer(
+        allowElevation: true,
+        margin: margin,
+        child: Container(
+          padding: padding,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(borderRadius),
+          ),
+          child: child,
         ),
-        child: child,
       ),
     );
 
