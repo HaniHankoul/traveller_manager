@@ -16,12 +16,11 @@ class ChangePasswordUseCase {
     required String userId,
     required String currentPassword,
     required String newPassword,
-  }) =>
-      repository.changePassword(
-        userId: userId,
-        currentPassword: currentPassword,
-        newPassword: newPassword,
-      );
+  }) => repository.changePassword(
+    userId: userId,
+    currentPassword: currentPassword,
+    newPassword: newPassword,
+  );
 }
 
 class GetNotificationPrefsUseCase {
@@ -41,7 +40,8 @@ class UpdateNotificationPrefsUseCase {
 class GetBookingAccessListUseCase {
   final AccountRepository repository;
   const GetBookingAccessListUseCase(this.repository);
-  Future<Result<List<BookingAccessEntity>>> call() => repository.getBookingAccessList();
+  Future<Result<List<BookingAccessEntity>>> call() =>
+      repository.getBookingAccessList();
 }
 
 class GrantBookingAccessUseCase {
@@ -51,16 +51,16 @@ class GrantBookingAccessUseCase {
     required String tripId,
     required String flightNumber,
     required String recipientEmail,
-  }) =>
-      repository.grantAccess(
-        tripId: tripId,
-        flightNumber: flightNumber,
-        recipientEmail: recipientEmail,
-      );
+  }) => repository.grantAccess(
+    tripId: tripId,
+    flightNumber: flightNumber,
+    recipientEmail: recipientEmail,
+  );
 }
 
 class RevokeBookingAccessUseCase {
   final AccountRepository repository;
   const RevokeBookingAccessUseCase(this.repository);
-  Future<Result<void>> call(String accessId) => repository.revokeAccess(accessId);
+  Future<Result<void>> call(String accessId) =>
+      repository.revokeAccess(accessId);
 }

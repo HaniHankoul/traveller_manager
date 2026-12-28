@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:traveller_manager/core/widgets/aero_widgets.dart';
-import 'package:traveller_manager/core/widgets/glass_bottom_nav.dart';
 import 'package:traveller_manager/features/account/presentation/bloc/account_bloc.dart';
 import 'package:traveller_manager/features/account/presentation/pages/account_pages.dart';
 import 'package:traveller_manager/features/auth/presentation/bloc/auth_bloc.dart';
@@ -37,8 +36,6 @@ class _MainShellPageState extends State<MainShellPage> {
 
   @override
   Widget build(BuildContext context) {
-    final unreadCount = context.watch<UpdatesBloc>().state.unreadCount;
-
     return AeroScaffold(
       bottomNavigationBar: GlassTabBar.minimizable(
         barHeight: 70,

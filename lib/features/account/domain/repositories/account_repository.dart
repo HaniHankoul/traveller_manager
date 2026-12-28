@@ -9,7 +9,9 @@ abstract class AccountRepository {
     required String newPassword,
   });
   Future<Result<NotificationPrefsEntity>> getNotificationPrefs(String userId);
-  Future<Result<NotificationPrefsEntity>> updateNotificationPrefs(NotificationPrefsEntity prefs);
+  Future<Result<NotificationPrefsEntity>> updateNotificationPrefs(
+    NotificationPrefsEntity prefs,
+  );
   Future<Result<List<BookingAccessEntity>>> getBookingAccessList();
   Future<Result<BookingAccessEntity>> grantAccess({
     required String tripId,

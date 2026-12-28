@@ -27,7 +27,7 @@ class UserModel extends UserEntity {
       'full_name': fullName,
       'email': email,
       'contact_email': contactEmail,
-      if (password != null) 'password': password,
+      'password': ?password,
       'initials': initials,
       'is_signed_in': isSignedIn ? 1 : 0,
     };

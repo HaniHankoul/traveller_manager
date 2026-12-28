@@ -26,7 +26,10 @@ class AccountPrefsUpdated extends AccountEvent {
 class AccountContactEmailSaved extends AccountEvent {
   final String userId;
   final String contactEmail;
-  const AccountContactEmailSaved({required this.userId, required this.contactEmail});
+  const AccountContactEmailSaved({
+    required this.userId,
+    required this.contactEmail,
+  });
   @override
   List<Object?> get props => [userId, contactEmail];
 }
@@ -102,7 +105,13 @@ class AccountState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [isLoading, prefs, accessList, feedbackMessage, errorMessage];
+  List<Object?> get props => [
+    isLoading,
+    prefs,
+    accessList,
+    feedbackMessage,
+    errorMessage,
+  ];
 }
 
 class AccountBloc extends Bloc<AccountEvent, AccountState> {
@@ -131,7 +140,10 @@ class AccountBloc extends Bloc<AccountEvent, AccountState> {
     on<AccountRevokeAccessSubmitted>(_onRevokeAccess);
   }
 
-  Future<void> _onLoad(AccountLoadRequested event, Emitter<AccountState> emit) async {
+  Future<void> _onLoad(
+    AccountLoadRequested event,
+    Emitter<AccountState> emit,
+  ) async {
     emit(state.copyWith(isLoading: true));
     final prefsRes = await getNotificationPrefs(event.userId);
     final accessRes = await getBookingAccessList();
@@ -141,7 +153,9 @@ class AccountBloc extends Bloc<AccountEvent, AccountState> {
     prefsRes.fold((_) {}, (p) => prefs = p);
     accessRes.fold((_) {}, (a) => accessList = a);
 
-    emit(state.copyWith(isLoading: false, prefs: prefs, accessList: accessList));
+    emit(
+      state.copyWith(isLoading: false, prefs: prefs, accessList: accessList),
+    );
   }
 
   Future<void> _onPrefsUpdated(
@@ -190,21 +204,20 @@ class AccountBloc extends Bloc<AccountEvent, AccountState> {
       flightNumber: event.flightNumber,
       recipientEmail: event.recipientEmail,
     );
-    await res.fold(
-      (f) async => emit(state.copyWith(errorMessage: f.message)),
-      (_) async {
-        final reloaded = await getBookingAccessList();
-        reloaded.fold(
-          (_) {},
-          (list) => emit(
-            state.copyWith(
-              accessList: list,
-              feedbackMessage: 'Access granted to ${event.recipientEmail}.',
-            ),
+    await res.fold((f) async => emit(state.copyWith(errorMessage: f.message)), (
+      _,
+    ) async {
+      final reloaded = await getBookingAccessList();
+      reloaded.fold(
+        (_) {},
+        (list) => emit(
+          state.copyWith(
+            accessList: list,
+            feedbackMessage: 'Access granted to ${event.recipientEmail}.',
           ),
-        );
-      },
-    );
+        ),
+      );
+    });
   }
 
   Future<void> _onRevokeAccess(
@@ -212,20 +225,19 @@ class AccountBloc extends Bloc<AccountEvent, AccountState> {
     Emitter<AccountState> emit,
   ) async {
     final res = await revokeBookingAccess(event.accessId);
-    await res.fold(
-      (f) async => emit(state.copyWith(errorMessage: f.message)),
-      (_) async {
-        final reloaded = await getBookingAccessList();
-        reloaded.fold(
-          (_) {},
-          (list) => emit(
-            state.copyWith(
-              accessList: list,
-              feedbackMessage: 'Booking access revoked.',
-            ),
+    await res.fold((f) async => emit(state.copyWith(errorMessage: f.message)), (
+      _,
+    ) async {
+      final reloaded = await getBookingAccessList();
+      reloaded.fold(
+        (_) {},
+        (list) => emit(
+          state.copyWith(
+            accessList: list,
+            feedbackMessage: 'Booking access revoked.',
           ),
-        );
-      },
-    );
+        ),
+      );
+    });
   }
 }
