@@ -30,6 +30,9 @@ class LiquidGlassContainer extends StatelessWidget {
       duration: Duration(milliseconds: 120),
       curve: Curves.easeOut,
       child: GlassContainer(
+        useOwnLayer: true,
+        platformViewBackdrop: false,
+        settings: LiquidGlassSettings(shadowElevation: 2),
         allowElevation: true,
         margin: margin,
         child: Container(

@@ -27,6 +27,7 @@ class AeroStayOpsApp extends StatelessWidget {
         BlocProvider(create: (_) => InjectionContainer.createAccountBloc()),
       ],
       child: MaterialApp(
+        scrollBehavior: _GlassSafeScrollBehavior(),
         title: 'AeroLink',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
@@ -41,4 +42,22 @@ class AeroStayOpsApp extends StatelessWidget {
       ),
     );
   }
+}
+
+class _GlassSafeScrollBehavior extends MaterialScrollBehavior {
+  const _GlassSafeScrollBehavior();
+
+  @override
+  Widget buildOverscrollIndicator(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) {
+    return child; // Disables M3 stretch that breaks glass shaders
+  }
+
+  // Optional: uncomment for smooth iOS-style bounce without stretching
+  // @override
+  // ScrollPhysics getScrollPhysics(BuildContext context) =>
+  //     const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics());
 }
